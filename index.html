@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Routine Optimizer - Working Version</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-brain"></i> Smart Routine Optimizer</h1>
+        <p>AI-powered study schedule planner for students</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            <!-- Input Section -->
+            <div class="card">
+                <h2><i class="fas fa-plus-circle"></i> Add New Subject</h2>
+                <input type="text" id="subjectName" placeholder="Enter subject name (e.g., Mathematics)">
+                
+                <div class="difficulty-btns">
+                    <div class="diff-btn active" data-level="1">Easy</div>
+                    <div class="diff-btn" data-level="2">Medium</div>
+                    <div class="diff-btn" data-level="3">Hard</div>
+                    <div class="diff-btn" data-level="4">Expert</div>
+                </div>
+                
+                <button id="addSubjectBtn" class="add-btn">
+                    <i class="fas fa-plus"></i> Add Subject
+                </button>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="card">
+                <h2><i class="fas fa-cog"></i> Study Settings</h2>
+                
+                <label>Daily Study Time:</label>
+                <input type="range" id="dailyTime" min="1" max="8" value="4">
+                <div style="text-align: center; font-weight: bold;" id="timeValue">4 hours per day</div>
+                
+                <label>Days Until Exam:</label>
+                <input type="number" id="daysLeft" value="30" min="1" max="365">
+                
+                <label>Study Intensity:</label>
+                <select id="studyMode">
+                    <option value="balanced">Balanced</option>
+                    <option value="intensive">Intensive</option>
+                    <option value="relaxed">Relaxed</option>
+                </select>
+                
+                <button id="generateBtn" class="generate-btn">
+                    <i class="fas fa-bolt"></i> Generate Smart Routine
+                </button>
+            </div>
+
+            <!-- Subjects List -->
+            <div class="card">
+                <h2><i class="fas fa-book"></i> Your Subjects</h2>
+                <div id="subjectList" class="subject-list">
+                    <!-- Subjects will appear here -->
+                </div>
+            </div>
+
+            <!-- Routine Output -->
+            <div class="card">
+                <h2><i class="fas fa-calendar-alt"></i> Generated Routine</h2>
+                <div id="routineOutput" class="routine-output">
+                    <p style="text-align: center; color: #666; padding: 20px;">
+                        Add subjects and generate your routine
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="card" style="margin-top: 30px;">
+            <h2><i class="fas fa-chart-pie"></i> Time Distribution</h2>
+            <div class="chart-container">
+                <canvas id="timeChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+</body>
+</html>
